@@ -1,3 +1,8 @@
 { 
-    "liveServer.settings.ignoreFiles": ["Backend/**"] 
+    "liveServer.settings.ignoreFiles": ["Backend/**"], 
+    "editor.rulers": [80],
+    "workbench.colorCustomizations": {
+        "editorRuler.foreground": "#ffffff10",
+        "statusBar.background": "#000f2e"
+    },
 }
