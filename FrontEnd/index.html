@@ -14,6 +14,7 @@
 	<link rel="stylesheet" href="./assets/style.css">
 	<script src="assets/script.js" defer></script>
 	<script src="assets/edit.js" defer></script>
+	<script src="assets/modal.js" defer></script>
 </head>
 <body>
 <header>
@@ -74,5 +75,13 @@
 		</ul>
 	</nav>
 </footer>
+	<aside id="modal" class="modal-position" aria-hidden="true" role="modal" 
+		   aria-modal="false" aria-labelledby="Gallerie photo" style="display:none;">
+		<div class="modal-wrapper">
+			<button id="button-close-modal" data-target="#modal"></button>
+			<h1 id="title-modal">Galerie photo</h1>
+			<div id="gallery-modal"></div>
+		</div>
+	</aside>
 </body>
 </html>

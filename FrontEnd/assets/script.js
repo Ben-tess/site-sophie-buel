@@ -19,8 +19,8 @@ async function getWorks() {
         displayWorks(works)
         if (!localStorage.getItem('token')) {
             displayFilters(works)
+            filterWorks(works)
         }
-        filterWorks(works)
     }
 }
 
@@ -40,30 +40,32 @@ function displayFilters(works) {
         btnHotelElement            = document.createElement('button');
         btnHotelElement.id         = 'btn-hotel'
         btnHotelElement.innerText  = 'Hotels & restaurants';
-        filterBar.appendChild(btnAllElement);
-        filterBar.appendChild(btnObjectElement);
-        filterBar.appendChild(btnAppartElement);
-        filterBar.appendChild(btnHotelElement);
-        //attachListenersToFiltersButtons()
+        filterBar.append(btnAllElement, 
+            btnObjectElement, btnAppartElement, btnHotelElement);
 }
 
 function displayWorks(works) {
     const gallery = document.querySelector('.gallery');
-    gallery.innerHTML = ''
-    let work, figureElement, imageElement, titleElement;
+    gallery.innerHTML = '' 
     
     for (let i = 0; i < works.length; i++) {
-        work                   = works[i];
-        figureElement          = document.createElement('figure');
-        imageElement           = document.createElement('img');
-        imageElement.src       = work.imageUrl;
-        imageElement.alt       = work.title;
-        titleElement           = document.createElement('figcaption');  
-        titleElement.innerText = work.title;
-        figureElement.appendChild(imageElement);
-        figureElement.appendChild(titleElement);
-        gallery.appendChild(figureElement);
+        gallery.appendChild(createWorkElement(works[i]));
     }
+}
+
+function createWorkElement(work) {
+    let figureElement, imageElement, titleElement;
+
+    figureElement          = document.createElement('figure');
+    figureElement.id       = 'work-' + work.id;
+    imageElement           = document.createElement('img');
+    imageElement.src       = work.imageUrl;
+    imageElement.alt       = work.title;
+    titleElement           = document.createElement('figcaption');  
+    titleElement.innerText = work.title;
+    figureElement.appendChild(imageElement);
+    figureElement.appendChild(titleElement);
+    return figureElement;
 }
 
 function filterWorks(works) {
@@ -95,12 +97,5 @@ function filterWorks(works) {
         displayWorks(filteredWorks)
     });
 }
-
-// Avec dans HTML <button onclick="filterWorks('Appartements')" />
-/*function filterWorks(category) {
-    displayWorks(works.filter(work => {
-        return (work.category.name === category) || (category === 'Tous');
-    }))
-}*/
 
 getWorks();

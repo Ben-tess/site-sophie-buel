@@ -12,14 +12,15 @@ document.addEventListener("DOMContentLoaded", () => {
         loginButton.innerText = 'logout';
         loginButton.href = 'javascript:logout()';
 
-        const btnModifier = document.querySelector('#portfolio h2');
-        let btn           = document.createElement('button');
-            btn.id        = 'modifier';
-            btn.innerText = 'modifier';
+        const btnModifier      = document.querySelector('#portfolio h2');
+        let btn                = document.createElement('button');
+            btn.id             = 'modifier';
+            btn.dataset.target = '#modal';
+            btn.innerText      = 'modifier';
             btnModifier.appendChild(btn);
 
         const hideFilterBar     = document.querySelector('.filter-bar');
-        hideFilterBar.innerHTML = '';
+        hideFilterBar.remove();
     }
 });
 

@@ -22,7 +22,7 @@ form.addEventListener('submit', async (e) => {
         // 3. Lire la réponse
         const data = await response.json();
 
-        // 4. Gérer erreur
+        // 4. Gérer l'erreur
         if (!response.ok) {
             throw new Error(data.message || 'Error');
         }
