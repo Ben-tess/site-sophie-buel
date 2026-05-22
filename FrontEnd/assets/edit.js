@@ -8,9 +8,9 @@ document.addEventListener("DOMContentLoaded", () => {
             bar.innerText = 'Mode édition';
             editModeBar.prepend(bar);
 
-        const loginButton = document.getElementById('login');
-        loginButton.innerText = 'logout';
-        loginButton.href = 'javascript:logout()';
+        const loginButton      = document.getElementById('login');
+        loginButton.innerText  = 'logout';
+        loginButton.href       = 'javascript:logout()';
 
         const btnModifier      = document.querySelector('#portfolio h2');
         let btn                = document.createElement('button');
@@ -19,7 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
             btn.innerText      = 'modifier';
             btnModifier.appendChild(btn);
 
-        const hideFilterBar     = document.querySelector('.filter-bar');
+        const hideFilterBar    = document.querySelector('.filter-bar');
         hideFilterBar.remove();
     }
 });
